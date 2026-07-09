@@ -4,6 +4,7 @@ import com.bookstore.javabookstore.application.usecase.book.*;
 import com.bookstore.javabookstore.application.usecase.user.*;
 import com.bookstore.javabookstore.domain.repository.*;
 import com.bookstore.javabookstore.domain.service.*;
+import com.bookstore.javabookstore.infrastructure.security.LoginRateLimiter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -16,8 +17,8 @@ public class UseCaseConfig {
     }
 
     @Bean
-    public LoginUseCase loginUseCase(UserRepository userRepository, PasswordHasher passwordHasher, TokenService tokenService) {
-        return new LoginUseCase(userRepository, passwordHasher, tokenService);
+    public LoginUseCase loginUseCase(UserRepository userRepository, PasswordHasher passwordHasher, TokenService tokenService, LoginRateLimiter loginRateLimiter) {
+        return new LoginUseCase(userRepository, passwordHasher, tokenService, loginRateLimiter);
     }
 
     @Bean

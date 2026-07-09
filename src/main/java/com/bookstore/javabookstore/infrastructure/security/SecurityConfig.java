@@ -19,7 +19,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, SignupRateLimiter signupRateLimiter) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, SignupRateLimiter signupRateLimiter, LoginRateLimiter loginRateLimiter, LockoutAuthenticationProvider lockoutAuthenticationProvider) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
