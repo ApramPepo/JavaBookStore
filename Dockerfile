@@ -1,10 +1,11 @@
-FROM eclipse-temurine:25-jdk-alpine AS builder
+FROM eclipse-temurin:25.0.1_8-jdk-alpine-3.22 AS builder
 WORKDIR /app
 COPY .mvn .mvn/
 COPY mvnw pom.xml ./
-RUN ./mvnw package -DskipTests -q
+COPY src src/
+RUN ./mvnw package -DskipTests -U
 
-FROM eclipse-temurine:25-jre-alpine
+FROM eclipse-temurin:25.0.1_8-jre-alpine-3.22
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
 EXPOSE 8085
