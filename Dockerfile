@@ -2,8 +2,9 @@ FROM eclipse-temurin:25.0.1_8-jdk-alpine-3.22 AS builder
 WORKDIR /app
 COPY .mvn .mvn/
 COPY mvnw pom.xml ./
+RUN ./mvnw dependency:go-offline -q
 COPY src src/
-RUN ./mvnw package -DskipTests -U
+RUN ./mvnw package -DskipTests -q
 
 FROM eclipse-temurin:25.0.1_8-jre-alpine-3.22
 WORKDIR /app
