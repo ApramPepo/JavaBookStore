@@ -40,6 +40,8 @@ src/main/java/com/bookstore/javabookstore/ \
 ## Architecture
 The project enforces clean architecture with four layers. Dependencies flow inward; infrastructure depends on application, application depends on domain, domain depends on nothing outside itself and is the main foundation.
 
+[![](https://mermaid.ink/img/pako:eNqdV-tu4kYUfpWRq6121RAg4RZUReXiECLTpQarakN_DPYYpjEe73icXZrk7z7Aqk-4T9IzvmHGJtsWKRE-5zvfnDlX86TZzCFaX9twHGzRcrjiKx_BJ4zWiWilzTkJiS-woMxHBt4TvtIymPwMRvcrbRCJ7Yj5gjPPI_zHNa9fz98vlqiOA1rHoKxzsqGhqNZ5bEP9lfZHkXYoaYeMPSi0E31Zl-b1ubWsj3VDX-qxPGZbAz5UiCb6LTBNPLbGnv7JJoG8yC32nYzRvBmhq1a7i3TOGUcmCQPmh0TlGS_fAw_8DxMr8iEioahncLCzGXeKVsR35NeKmA6CwKN2IaSohizgGOH43OKxpiUDYabRA5D8kzjFPSPGGTKS1YDB0JKJchwZ1GrIJIZMiJCQsBpjxRgrcLAgp5nGMWpMPHIKdTo4Y7bD9BCXEeMEDaOQ-iQMkbygfRyh8ew-N5pBOXtJguSx6FmGlavOmXFEAxZSwfgeTX2IrIttcjA8aGORJDmIVLoF0C0If6Q2UbnmOAw_Qlnc4nCbltuSPRA_hatM-uEmeakmRLLBoAvTornB1CNODkkLMmQRtwn0iwvFJaq1PzNxwyJfsZ36j9ijztQPooPdv0rW1Hc5DgWPbBFBnrKkTXeBR3bZ2FBKumC-IHbEqdij75G84TFOfu5-XUJM7j6KNGKxuzRjD9Er0UymyG9yjNh8H4iKXBSIjrUVVKZpZA1mQu0bdEezcaZDxjwoTfuBRSIr0RLBIiZY0I0fBSrDdF5bQ384aLnlTAiP-pukFiP7gYjWn-gHmA2uS6AJFGYlNerwJjyUg8OX0SkFx5ymM_ZQ2zJxamiOERU3s2Ki4yapInq1jWKP7uaD1KW7ACtNuAg4hAWNscAIcFV-JObymP9jPpylZ89wEKSJSbvx6-e_kQ7tJyqvP0sP_Y92Qz09L0HEdj-dPkVPT_km-vWSkAFYx7NYPWE8vH8LJcNCseFk8YuBmr34lHirIrDykvaLwIn0eaW9qzq6wos3b9DRm8TXz19QYQ1msMEI1WrXcuspEuMgGSYSWGiKZFKSWCXJuGyl3yqOFtez9DNN5ttku8CsykuLkvBdZgg-JyfMShKzJFlkEqNkZZSsjJIV3F2xyiW51aSEmZQwVgljlTDjEmZ8hCkELq_6L4X9lVvNEiM9F5iKII-OXrq5_kqKoB5DpCyit48UI5ov41KSYDF8OycFkHESBHtB8U1xhSq7MKs-c5ocIoeRKjukI5VYBVQuy1HDJLTDPG5WIrByAexRVDuvXT8fxvFz4TJw01PqYgMftknSF9koyVjAybTJckeORQWy5G17K1_EYS7nJarfVidcbkzkyZVZQMNKTdy24aWHbiDaDnIZfy7OD_MUJp0o-UuN2HtEFqlLPa__HWm6bddVlOZrysVrSj1Vwg5fE6Ioh5nykrTd9rFSJi4zBX3jWCvzdlorr35au1C02hn8DKSO1ofKJWfajnBoZnjUnqTVSoMX0B0M_D58dYiLI0_ACvFfwCzA_u-M7TJLzqLNVuu72AvhKYp_KowphgW0y6Uc1gPhI3gVFVq_c9WNSbT-k_ZJ6zdbzfNuo9vqXTWal51us9c70_Ygblyedy4al73WRbNz2eh1Xs60v-JjL84vOt1266Ld67Q6UvnyD_qWmpo?type=png)](https://mermaid.live/edit#pako:eNqdV-tu4kYUfpWRq62yagiBAGFRFRWDQ4igSw1W1Yb-GOwxTGM83vE4uzTJ332AVZ9wn6RnfMOMDdsWKRE-5zvfnDlX86zZzCFaT1tzHGzQQl_ypY_gE0arRLTUZpyExBdYUOajCd4RvtQymPz0Bw9LrR-JzYD5gjPPI_zHFa_fzN7PF6iOA1rHoKxzsqahqNZ5bE39pfZHkVaXtDpjjwrtyFjUpXl9Zi3qQ2NiLIxYHrOtAB8qRCPjDphGHlthz_hkk0Be5A77TsZo3g7Qu1b7GhmcM45MEgbMD4nKM1y8Bx74HyZW5ENEQlHP4GBnM-4UrYjvyK8VMe0HgUftQkhRDVnAMcDxucVjTUsGwkyjByD5J3GKe5MYN5GRrAb0dUsmynFkUKshoxgyIkJCwmqMFWOswMGCHGcaxqgh8cgx1PHgDNkW031cBowTpEch9UkYInlB-zBCw-lDbjSFcvaSBMlj0YsMK1edM-OIBiykgvEdGvsQWRfbZG-418YiSbIXqXRzoJsT_kRtonLNcBh-hLK4w-EmLbcFeyR-CleZjP1N8lJNiGSDQRemRXOLqUecHJIWZMgibhPoFxeKS1Rrf2bilkW-Yjv2n7BHnbEfRHu7f5Wsse9yHAoe2SKCPGVJG28Dj2yzsaGUdMF8TuyIU7FD3yN5w0Oc_Nz_uoCY3H8UacRid2nGHqIT0UymyG9yjNh8F4iKXBSIDrUVVKY5yRrMhNqf0C3NxpkBGfOgNO1HFomsREsE85hgTtd-FKgM41ltBf3hoMWGMyE86q-TWozsRyJaf6IfYDa4LoEmUJiV1KjDm_BQDg5fRqcUHHOczth9bcvEqaE5RFTczIqJDpukiuhkG8Ue3c_6qUv3AVaacB5wCAsaYoER4Kr8SMzlMf_HXJ-mZ09xEKSJSbvx6-e_kQHtJyqvP00P_Y92upGelyBiu5-On2Kkp3wTfbokZABW8SxWTxjqD2dQMiwUa07mv0xQoxufEm9VBFZe0n4ROJE-L7W3VUdXePHmDTp4k_j6-QsqrMEM1h-gWu1Gbj1FMtlL9EQCC02RjEoSqyQZlq2MO8XR4nqWfqbJPEu2C8yqvLQoCd9mhuBzcsK0JDFLknkmmZSsJiWrSckK7q5Y5ZLcalTCjEoYq4SxSphhCTM8wBQCl1f9l8L-yq2miZGRC0xFkEfHKN3cOJEiqMcQKYvo7IliRPNlXEoSLIZv56QAmhwFwV5QfFNcocouzKrPHCeHyGGkyvbpSCVWAZXLcpSehFbP42YlAisXwB5FtYvazct-HL8ULgM3PaYuNvB-myR9kY2SjAWcTJssd-RQVCBL3rY38kUc5nJeosZddcLlxkSeXJkFNKzUxG0bXnroGqLtIJfxl-L8MI9h0omSv9SInUdkkbrU83rfkYbbdl1FaZ5Szk8pjVQJO3xFiKLUM-UVabvtQ6VMXGYK-stDrczbca28-nHtXNFq5_AzkDpaDyqXnGtbwqGZ4VF7llZLDV5AtzDwe_DVIS6OPAErxH8FswD7vzO2zSw5i9YbrediL4SnKP6pMKQYFtA2l3JYD4QP4FVUaL1OpxWTaL1n7ZPWazY6F9eX163uu8vGVee60e2eazut1-pedJqXV53GVbPbaLZfz7W_4kObF83OdbvVbHc7rQ7YXr3-A8hYmjU)
+
 | Layer          | Responsibility                                                        |
 |----------------|-----------------------------------------------------------------------|
 | domain         | Business models and rules. No framework dependencies. Just pure Java. |
@@ -99,7 +101,7 @@ The project enforces clean architecture with four layers. Dependencies flow inwa
 ## API Reference
 All endpoints return `application/json`. Errors follow RFC 9457 ProblemDetail format to provide detailed error breakdown.
 
-### Auth — `/api/auth`
+### Auth -- `/api/auth`
 
 POST `/api/auth/register` **Register a new user** \
 POST `/api/auth/login` **Login and receive JWT**
@@ -138,7 +140,7 @@ POST `/api/auth/login` **Login and receive JWT**
 }
 ```
 
-### Books — `/api/books`
+### Books -- `/api/books`
 
 GET `/api/books?page=0&pageSize=10` **List books (paginated format)**\
 POST `/api/books` **Add a book**\
